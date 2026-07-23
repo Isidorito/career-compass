@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Career Compass — Tu guía de desarrollo laboral</title>
+<meta name="description" content="Plataforma para diagnosticar habilidades, seguir tendencias laborales, practicar entrevistas y planear tu carrera profesional."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #0d9488;
+    --primary-light: rgba(13,148,136,0.12);
+    --primary-fg: #ffffff;
+    --accent: #f0c040;
+    --accent-fg: #1a1200;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --fg: #0f172a;
+    --muted: #64748b;
+    --secondary: #f1f5f9;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 8px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--primary);
+    color: var(--primary-fg);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .logo svg { width: 36px; height: 36px; flex-shrink: 0; }
+  .logo-name {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2px;
+  }
+  nav button {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.75);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 7px 12px;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    position: relative;
+  }
+  nav button:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  nav button.active { color: #fff; }
+  nav button.active::after {
+    content: '';
+    position: absolute;
+    left: 10px; right: 10px;
+    bottom: -13px;
+    height: 2px;
+    border-radius: 9999px;
+    background: var(--accent);
+  }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: var(--radius-xs);
+    background: none; border: none;
+    color: rgba(255,255,255,0.9);
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.15); }
+  .notif-badge {
+    position: absolute;
+    top: -2px; right: -2px;
+    width: 16px; height: 16px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 9999px;
+    display: flex; align-items: center; justify-content: center;
+    outline: 2px solid var(--primary);
+  }
+  .user-pill {
+    display: flex; align-items: center; gap: 8px;
+    padding: 4px 8px 4px 4px;
+    border-radius: 9999px;
+    background: none; border: none;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 600; font-size: 13.5px;
+    transition: background 0.15s;
+  }
+  .user-pill:hover { background: rgba(255,255,255,0.15); }
+  .user-pill img {
+    width: 32px; height: 32px;
+    border-radius: 50%; object-fit: cover;
+    outline: 2px solid rgba(255,255,255,0.3);
+  }
+  .user-pill svg { opacity: 0.8; }
+
+  /* ─── MAIN ─── */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+
+  /* ─── WELCOME BANNER ─── */
+  .banner {
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .banner::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--primary);
+  }
+  .banner::after {
+    content: '';
+    position: absolute;
+    right: -64px; top: -64px;
+    width: 192px; height: 192px;
+    border-radius: 50%;
+    background: rgba(240,192,64,0.08);
+    pointer-events: none;
+  }
+  .banner-text { padding-left: 10px; }
+  .banner-text h1 {
+    font-family: 'Lora', serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .banner-text p { color: var(--muted); margin-top: 4px; }
+  .banner-text p strong { color: var(--primary); font-weight: 600; }
+  .banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px 8px 8px;
+    font-size: 13.5px; font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    color: var(--fg);
+  }
+  .pill-btn:hover { border-color: rgba(13,148,136,0.4); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .pill-btn .icon-wrap {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+  }
+  .icon-accent { background: rgba(240,192,64,0.2); color: var(--accent-fg); }
+  .icon-primary { background: var(--primary-light); color: var(--primary); }
+
+  /* ─── GRID LAYOUT ─── */
+  .grid-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr 310px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1180px) {
+    .grid-layout { grid-template-columns: 250px 1fr; }
+    .chat-aside { display: none; }
+  }
+  @media (max-width: 720px) {
+    .grid-layout { grid-template-columns: 1fr; }
+    .left-aside { display: none; }
+    nav { display: none; }
+    .user-pill span { display: none; }
+  }
+
+  /* ─── CARD ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+  .card-header {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--primary);
+    color: var(--primary-fg);
+    padding: 12px 16px;
+    font-family: 'Lora', serif;
+    font-size: 13.5px; font-weight: 700;
+  }
+  .card-body { padding: 16px; }
+  .card-section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Lora', serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--fg);
+  }
+  .section-icon {
+    width: 32px; height: 32px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 8px;
+  }
+
+  /* ─── PERFIL ─── */
+  .profile-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .profile-row img {
+    width: 44px; height: 44px;
+    border-radius: 50%; object-fit: cover;
+  }
+  .profile-row .name { font-family: 'Lora', serif; font-size: 13.5px; font-weight: 700; }
+  .profile-row .role { font-size: 12px; color: var(--muted); }
+  .menu-list { list-style: none; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .menu-item button {
+    width: 100%;
+    display: flex; align-items: flex-start; gap: 12px;
+    background: none; border: none;
+    padding: 10px; border-radius: var(--radius-sm);
+    cursor: pointer; text-align: left;
+    transition: background 0.15s;
+    color: var(--fg);
+  }
+  .menu-item button:hover { background: var(--secondary); }
+  .menu-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--primary-light); color: var(--primary);
+    border-radius: 8px; margin-top: 1px;
+  }
+  .menu-label { font-size: 13.5px; font-weight: 500; }
+  .menu-sub { font-size: 11.5px; color: var(--muted); display: block; margin-top: 1px; }
+
+  /* ─── PROGRESS ─── */
+  .progress-card { padding: 16px; }
+  .progress-row { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; }
+  .progress-row .pct { font-weight: 600; color: var(--primary); }
+  .progress-bar { margin-top: 8px; height: 8px; border-radius: 9999px; background: var(--primary-light); overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 9999px; background: var(--primary); }
+
+  /* ─── TWO-COL ─── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ─── OBJETIVOS ─── */
+  .objetivos-body { display: flex; align-items: center; gap: 20px; }
+  .big-num { font-family: 'Lora', serif; font-size: 40px; font-weight: 700; line-height: 1; }
+  .big-num span { font-size: 24px; color: var(--muted); }
+  .ring-wrap { position: relative; flex-shrink: 0; }
+  .ring-label {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; color: var(--muted);
+  }
+  .btn-sm {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--primary); color: var(--primary-fg);
+    border: none; border-radius: 8px;
+    padding: 6px 12px; font-size: 12px; font-weight: 600;
+    cursor: pointer; margin-top: 12px;
+    transition: opacity 0.15s;
+  }
+  .btn-sm:hover { opacity: 0.88; }
+  .btn-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: none; border: none;
+    color: var(--primary); font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: opacity 0.15s;
+  }
+  .btn-link:hover { opacity: 0.75; }
+
+  /* ─── CURSOS ─── */
+  .courses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .course-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .course-img { width: 100%; height: 72px; object-fit: cover; background: var(--secondary); }
+  .course-info { padding: 10px; }
+  .course-title { font-size: 12px; font-weight: 600; line-height: 1.3; }
+  .course-mods { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .course-prog { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+  .mini-bar { flex: 1; height: 6px; border-radius: 9999px; background: var(--primary-light); overflow: hidden; }
+  .mini-fill { height: 100%; border-radius: 9999px; background: var(--primary); }
+  .course-pct { font-size: 11px; font-weight: 600; color: var(--primary); }
+
+  /* ─── TENDENCIAS ─── */
+  .trend-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .trend-item { display: flex; align-items: center; gap: 12px; }
+  .trend-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--primary-light); color: var(--primary);
+    border-radius: 8px;
+  }
+  .trend-name { flex: 1; font-size: 13.5px; font-weight: 500; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 9999px;
+    font-size: 11px; font-weight: 600;
+  }
+  .badge-primary { background: var(--primary-light); color: var(--primary); }
+  .badge-accent { background: var(--accent); color: var(--accent-fg); }
+
+  /* ─── SIMULADOR ─── */
+  .sim-body { display: flex; align-items: center; gap: 16px; }
+  .sim-img { width: 120px; height: 88px; object-fit: cover; border-radius: var(--radius-sm); flex-shrink: 0; background: var(--secondary); }
+
+  /* ─── MENTORES ─── */
+  .mentor-list { display: flex; align-items: center; gap: 12px; }
+  .mentor-card {
+    flex: 1; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px;
+    text-align: center;
+  }
+  .mentor-card img {
+    width: 48px; height: 48px; border-radius: 50%;
+    object-fit: cover; margin: 0 auto; background: var(--secondary);
+  }
+  .mentor-name { font-size: 13.5px; font-weight: 600; margin-top: 8px; }
+  .mentor-role { font-size: 11.5px; color: var(--muted); }
+  .mentor-rating {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 600; margin-top: 4px;
+  }
+  .star { color: var(--accent); }
+  .more-btn {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border); border-radius: 50%;
+    background: none; cursor: pointer;
+    color: var(--muted); transition: background 0.15s;
+  }
+  .more-btn:hover { background: var(--secondary); }
+
+  /* ─── RECURSOS ─── */
+  .recursos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 500px) { .recursos-grid { grid-template-columns: 1fr; } }
+  .recurso-btn {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px; border-radius: var(--radius-sm);
+    border: none; cursor: pointer; text-align: left;
+    transition: opacity 0.15s;
+  }
+  .recurso-btn:hover { opacity: 0.88; }
+  .recurso-primary { background: var(--primary); color: var(--primary-fg); }
+  .recurso-accent { background: var(--accent); color: var(--accent-fg); }
+  .recurso-text { flex: 1; }
+  .recurso-title { font-size: 13.5px; font-weight: 700; display: block; }
+  .recurso-sub {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; margin-top: 4px; opacity: 0.85;
+  }
+  .recurso-img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; flex-shrink: 0; background: rgba(255,255,255,0.2); }
+
+  /* ─── CHAT ASIDE ─── */
+  .chat-aside {
+    position: sticky;
+    top: 76px;
+    height: calc(100vh - 92px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .chat-header {
+    background: var(--primary); color: var(--primary-fg);
+    padding: 16px;
+    display: flex; align-items: center; gap: 10px;
+    flex-shrink: 0;
+  }
+  .chat-avatar {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .chat-title { font-family: 'Lora', serif; font-size: 15px; font-weight: 700; }
+  .online-dot {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 1px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 13.5px; line-height: 1.45;
+  }
+  .msg-bot {
+    background: var(--secondary); color: var(--fg);
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+  }
+  .msg-user {
+    background: var(--primary); color: var(--primary-fg);
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+  }
+  .chat-footer { border-top: 1px solid var(--border); padding: 16px; flex-shrink: 0; }
+  .quick-label {
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .quick-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px;
+    font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    color: var(--fg);
+    text-align: left;
+  }
+  .quick-btn:hover { border-color: rgba(13,148,136,0.4); background: var(--secondary); }
+  .quick-btn svg { flex-shrink: 0; color: var(--primary); }
+  .chat-input-row { display: flex; align-items: center; gap: 8px; }
+  .chat-input {
+    flex: 1; border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px; font-size: 13.5px;
+    outline: none; background: var(--bg); color: var(--fg);
+    font-family: inherit;
+    transition: box-shadow 0.15s;
+  }
+  .chat-input:focus { box-shadow: 0 0 0 2px rgba(13,148,136,0.3); border-color: var(--primary); }
+  .chat-input::placeholder { color: var(--muted); }
+  .send-btn {
+    width: 40px; height: 40px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--primary); color: var(--primary-fg);
+    border: none; border-radius: var(--radius-sm);
+    cursor: pointer; transition: opacity 0.15s;
+  }
+  .send-btn:hover { opacity: 0.88; }
+
+  /* ─── CENTER COL ─── */
+  .center-col { display: flex; flex-direction: column; gap: 16px; }
+
+  /* ─── CARD INNER HEADER ─── */
+  .card-inner-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  /* ─── GAUGE ─── */
+  .gauge-wrap {
+    position: relative; display: flex; flex-direction: column;
+    align-items: center; flex-shrink: 0;
+    width: 144px; height: 96px;
+  }
+  .gauge-label {
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin-top: -4px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 32px;
+  }
+
+  /* ─── SVG icons inline shorthand ─── */
+  svg { display: block; }
+
+  /* ─── placeholder images ─── */
+  .img-placeholder {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 11px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 48 48" fill="none" role="img" aria-label="Logo Career Compass">
+        <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
+        <path d="M24 6 L28 22 L24 24 L20 22 Z" fill="currentColor"/>
+        <path d="M24 42 L20 26 L24 24 L28 26 Z" fill="currentColor" fill-opacity="0.55"/>
+        <path d="M6 24 L22 20 L24 24 L22 28 Z" fill="currentColor" fill-opacity="0.55"/>
+        <path d="M42 24 L26 28 L24 24 L26 20 Z" fill="currentColor" fill-opacity="0.55"/>
+        <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+      </svg>
+      <span class="logo-name">Career Compass</span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul>
+        <li><button class="active">Inicio</button></li>
+        <li><button>Cursos &amp; Habilidades</button></li>
+        <li><button>Tendencias Laborales</button></li>
+        <li><button>Simulaciones</button></li>
+        <li><button>Recursos</button></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Notificaciones (2 nuevas)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.268 21a2 2 0 0 0 3.464 0"/>
+          <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>
+        </svg>
+        <span class="notif-badge">2</span>
+      </button>
+      <button class="user-pill">
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;outline:2px solid rgba(255,255,255,0.3);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+        </div>
+        <span>Valentina</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- BANNER -->
+  <div class="banner">
+    <div class="banner-text">
+      <h1>¡Hola, Valentina! <span role="img" aria-label="saludo">👋</span></h1>
+      <p>Tu brújula para el <strong>futuro laboral</strong>.</p>
+    </div>
+    <div class="banner-actions">
+      <button class="pill-btn">
+        <span class="icon-wrap icon-accent">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </span>
+        Mis Objetivos
+      </button>
+      <button class="pill-btn">
+        <span class="icon-wrap icon-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+        </span>
+        Asistente Virtual
+      </button>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="grid-layout">
+
+    <!-- LEFT ASIDE -->
+    <aside class="left-aside" style="display:flex;flex-direction:column;gap:16px;">
+      <!-- Perfil -->
+      <div class="card">
+        <div class="card-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          Mi Perfil Laboral
+        </div>
+        <div class="profile-row">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--primary)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          </div>
+          <div>
+            <div class="name">Valentina Ríos</div>
+            <div class="role">Analista de Datos</div>
+          </div>
+        </div>
+        <ul class="menu-list">
+          <li class="menu-item">
+            <button>
+              <span class="menu-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+              </span>
+              <span>
+                <span class="menu-label">Diagnóstico de Habilidades</span>
+                <span class="menu-sub">Evalúa tus fortalezas actuales</span>
+              </span>
+            </button>
+          </li>
+          <li class="menu-item">
+            <button>
+              <span class="menu-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+              </span>
+              <span>
+                <span class="menu-label">Plan de Desarrollo</span>
+                <span class="menu-sub">Tu ruta hacia el siguiente nivel</span>
+              </span>
+            </button>
+          </li>
+          <li class="menu-item">
+            <button>
+              <span class="menu-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg>
+              </span>
+              <span>
+                <span class="menu-label">Simulador de Entrevistas</span>
+                <span class="menu-sub">Practica con preguntas reales</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Progreso perfil -->
+      <div class="card progress-card">
+        <div class="progress-row">
+          <span>Perfil completo</span>
+          <span class="pct">82%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:82%"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER -->
+    <div class="center-col">
+
+      <!-- Row 1: Objetivos + Habilidades -->
+      <div class="two-col">
+
+        <!-- Objetivos -->
+        <div class="card" style="padding:20px;">
+          <div class="card-inner-header">
+            <div class="card-section-title">
+              <span class="section-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              </span>
+              Objetivos Profesionales
+            </div>
+          </div>
+          <div class="objetivos-body">
+            <div>
+              <div class="big-num">3<span>/5</span></div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px;">Metas Completadas</div>
+              <button class="btn-sm">
+                Ver Objetivos
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+            <div class="ring-wrap">
+              <svg width="96" height="96" viewBox="0 0 80 80" style="transform:rotate(-90deg)">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="var(--secondary)" stroke-width="9"/>
+                <circle cx="40" cy="40" r="34" fill="none" stroke="var(--primary)" stroke-width="9"
+                  stroke-linecap="round"
+                  stroke-dasharray="213.63"
+                  stroke-dashoffset="85.45"/>
+              </svg>
+              <div class="ring-label">60%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Habilidades -->
+        <div class="card" style="padding:20px;">
+          <div class="card-inner-header">
+            <div class="card-section-title">
+              <span class="section-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+              </span>
+              Nivel de Habilidades
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
+              <li><span style="color:var(--muted);">Actual: </span><span style="font-weight:600;color:var(--primary);">Intermedio Avanzado</span></li>
+              <li><span style="color:var(--muted);">Próximo: </span><span style="background:var(--accent);color:var(--accent-fg);padding:2px 8px;border-radius:9999px;font-size:11.5px;font-weight:600;">Experto</span></li>
+            </ul>
+            <div class="gauge-wrap">
+              <svg viewBox="0 0 120 66" style="width:144px;height:80px;">
+                <path d="M10 60 A50 50 0 0 1 110 60" fill="none" stroke="var(--secondary)" stroke-width="10" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#6ee7b7"/>
+                    <stop offset="60%" stop-color="#0d9488"/>
+                    <stop offset="100%" stop-color="#0f766e"/>
+                  </linearGradient>
+                </defs>
+                <path d="M10 60 A50 50 0 0 1 110 60" fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="50.24"/>
+                <line x1="60" y1="60" x2="93.77" y2="81.43" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="60" cy="60" r="4" fill="var(--fg)"/>
+              </svg>
+              <span class="gauge-label">Avance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Cursos + Tendencias -->
+      <div class="two-col">
+
+        <!-- Cursos -->
+        <div class="card" style="padding:20px;">
+          <div class="card-inner-header">
+            <div class="card-section-title">
+              <span class="section-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+              </span>
+              Cursos Recomendados
+            </div>
+            <button class="btn-link">Ver todos (16)</button>
+          </div>
+          <div class="courses-grid">
+            <div class="course-card">
+              <div class="course-img img-placeholder" style="height:72px;font-size:20px;">🤖</div>
+              <div class="course-info">
+                <div class="course-title">Automatización e IA</div>
+                <div class="course-mods">12 Módulos</div>
+                <div class="course-prog">
+                  <div class="mini-bar"><div class="mini-fill" style="width:75%"></div></div>
+                  <span class="course-pct">75%</span>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="course-img img-placeholder" style="height:72px;font-size:20px;">🎯</div>
+              <div class="course-info">
+                <div class="course-title">Liderazgo y Comunicación</div>
+                <div class="course-mods">8 Módulos</div>
+                <div class="course-prog">
+                  <div class="mini-bar"><div class="mini-fill" style="width:60%"></div></div>
+                  <span class="course-pct">60%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-link" style="margin-top:12px;">
+            Ver más cursos
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Tendencias -->
+        <div class="card" style="padding:20px;">
+          <div class="card-inner-header">
+            <div class="card-section-title">
+              <span class="section-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>
+              </span>
+              Tendencias Laborales
+            </div>
+            <button class="btn-link">Ver más</button>
+          </div>
+          <ul class="trend-list">
+            <li class="trend-item">
+              <span class="trend-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+              </span>
+              <span class="trend-name">Robótica y Automatización</span>
+              <span class="badge badge-primary">En Crecimiento ↗</span>
+            </li>
+            <li class="trend-item">
+              <span class="trend-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg>
+              </span>
+              <span class="trend-name">Trabajo Remoto</span>
+              <span class="badge badge-accent">Alta Demanda ↗</span>
+            </li>
+            <li class="trend-item">
+              <span class="trend-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              </span>
+              <span class="trend-name">Sostenibilidad y ESG</span>
+              <span class="badge badge-primary">En Aumento ↗</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Row 3: Simulador + Mentores -->
+      <div class="two-col">
+
+        <!-- Simulador -->
+        <div class="card" style="padding:20px;">
+          <div class="card-section-title" style="margin-bottom:16px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg>
+            Simulador de Entrevista Virtual
+          </div>
+          <div class="sim-body">
+            <div style="flex:1">
+              <div style="font-size:13.5px;font-weight:600;">Practica. Mejora. Destaca.</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px;">Prepárate con entrevistas realistas y recibe feedback personalizado.</div>
+              <button class="btn-sm" style="margin-top:12px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+                Iniciar Simulación
+              </button>
+            </div>
+            <div class="sim-img img-placeholder" style="font-size:32px;">🎧</div>
+          </div>
+        </div>
+
+        <!-- Mentores -->
+        <div class="card" style="padding:20px;">
+          <div class="card-inner-header">
+            <div class="card-section-title">
+              <span class="section-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
+              </span>
+              Mentores y Networking
+            </div>
+            <button class="btn-link">Ver todos</button>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Conéctate con expertos y expande tu red profesional.</p>
+          <button class="btn-sm" style="margin-bottom:16px;">Buscar Mentores</button>
+          <div class="mentor-list">
+            <div class="mentor-card">
+              <div class="img-placeholder" style="width:48px;height:48px;border-radius:50%;margin:0 auto;font-size:22px;display:flex;align-items:center;justify-content:center;">👩‍💼</div>
+              <div class="mentor-name">Carla G.</div>
+              <div class="mentor-role">Especialista IT</div>
+              <div class="mentor-rating"><span class="star">★</span> 4.9</div>
+            </div>
+            <div class="mentor-card">
+              <div class="img-placeholder" style="width:48px;height:48px;border-radius:50%;margin:0 auto;font-size:22px;display:flex;align-items:center;justify-content:center;">👨‍💼</div>
+              <div class="mentor-name">Lucas M.</div>
+              <div class="mentor-role">Coach Laboral</div>
+              <div class="mentor-rating"><span class="star">★</span> 4.8</div>
+            </div>
+            <button class="more-btn" aria-label="Ver más mentores">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Noticias -->
+      <div class="card" style="padding:20px;">
+        <div class="card-inner-header">
+          <div class="card-section-title">
+            <span class="section-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></svg>
+            </span>
+            Noticias y Recursos
+          </div>
+        </div>
+        <div class="recursos-grid">
+          <button class="recurso-btn recurso-primary">
+            <span class="recurso-text">
+              <span class="recurso-title">Informe: El Futuro del Trabajo 2025</span>
+              <span class="recurso-sub">Descargar informe →</span>
+            </span>
+            <div class="recurso-img img-placeholder" style="font-size:28px;">🤖</div>
+          </button>
+          <button class="recurso-btn recurso-accent">
+            <span class="recurso-text">
+              <span class="recurso-title">Guía de Aprendizaje Continuo</span>
+              <span class="recurso-sub">Explorar guía →</span>
+            </span>
+            <div class="recurso-img img-placeholder" style="font-size:28px;background:rgba(0,0,0,0.1);">📚</div>
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /center-col -->
+
+    <!-- CHAT ASIDE -->
+    <div class="chat-aside">
+      <div class="chat-header">
+        <div class="chat-avatar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+        </div>
+        <div>
+          <div class="chat-title">Asistente Virtual</div>
+          <div class="online-dot"><span class="dot"></span> En línea</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg msg-bot">¡Hola, Valentina! Soy tu asistente de carrera. ¿En qué puedo ayudarte hoy?</div>
+      </div>
+      <div class="chat-footer">
+        <div class="quick-label">Acciones rápidas</div>
+        <div class="quick-grid">
+          <button class="quick-btn" onclick="sendQuick('Buscar Cursos')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg>
+            Buscar Cursos
+          </button>
+          <button class="quick-btn" onclick="sendQuick('Consejos Laborales')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+            Consejos Laborales
+          </button>
+          <button class="quick-btn" onclick="sendQuick('Simulación de Entrevista')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg>
+            Simulación de Entrevista
+          </button>
+          <button class="quick-btn" onclick="sendQuick('Revisar mi CV')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            Revisar mi CV
+          </button>
+        </div>
+        <div class="chat-input-row">
+          <input id="chatInput" class="chat-input" type="text" placeholder="Escribe tu consulta..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+          <button class="send-btn" onclick="sendMsg()" aria-label="Enviar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid-layout -->
+</main>
+
+<footer>Career Compass — Tu guía de desarrollo laboral</footer>
+
+<script>
+  const replies = {
+    'Buscar Cursos': 'Te recomiendo explorar cursos de Python para Data Science y Machine Learning. ¿Querés que filtre por nivel o duración?',
+    'Consejos Laborales': 'Tip clave: actualizá tu perfil de LinkedIn con tus últimos proyectos de datos. Los reclutadores lo valoran mucho.',
+    'Simulación de Entrevista': '¡Perfecto! Podemos simular una entrevista para Analista de Datos Senior. ¿Comenzamos con preguntas técnicas o de comportamiento?',
+    'Revisar mi CV': 'Subí tu CV y lo analizo en segundos: estructura, palabras clave, y ajuste al mercado actual.',
+  };
+
+  function addMsg(text, isUser) {
+    const msgs = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = 'msg ' + (isUser ? 'msg-user' : 'msg-bot');
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function sendQuick(text) {
+    addMsg(text, true);
+    setTimeout(() => addMsg(replies[text] || '¡Entendido! Estoy procesando tu consulta...', false), 600);
+  }
+
+  function sendMsg() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    addMsg(text, true);
+    input.value = '';
+    setTimeout(() => addMsg('Recibí tu consulta. En breve te ayudo con eso.', false), 700);
+  }
+</script>
+</body>
+</html>
